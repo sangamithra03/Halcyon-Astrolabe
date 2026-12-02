@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Halcyon Astrolabe — Tidepool Strategy Game</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/astrolabe-emblem.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Animated ambient backdrop for menus -->
+    <canvas id="menu-bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- SCREEN 1: MAIN MENU -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-card glass-panel">
+        <div class="emblem-wrap" aria-hidden="true">
+          <svg class="astrolabe-logo" viewBox="0 0 120 120" width="96" height="96">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#f5b942" stroke-width="2.5" stroke-dasharray="6 4" />
+            <circle cx="60" cy="60" r="38" fill="none" stroke="#22d3ee" stroke-width="2" />
+            <circle cx="60" cy="60" r="22" fill="none" stroke="#fde68a" stroke-width="1.8" />
+            <line x1="60" y1="4" x2="60" y2="116" stroke="#f5b942" stroke-width="1.2" opacity="0.6" />
+            <line x1="4" y1="60" x2="116" y2="60" stroke="#f5b942" stroke-width="1.2" opacity="0.6" />
+            <polygon points="60,16 67,53 104,60 67,67 60,104 53,67 16,60 53,53" fill="#22d3ee" opacity="0.85" />
+            <circle cx="60" cy="60" r="6" fill="#fde68a" />
+          </svg>
+        </div>
+        <p class="eyebrow">PROJECT G1409 • TIDEPOOL OBSERVATORY</p>
+        <h1 class="game-title">HALCYON ASTROLABE</h1>
+        <p class="game-subtitle">Align ancient brass tidepool astrolabes and triangulate star bearings before dawn.</p>
+
+        <nav class="menu-actions" aria-label="Primary Navigation">
+          <button id="btn-play" class="btn btn-primary" type="button">Play Game</button>
+          <button id="btn-levels" class="btn btn-secondary" type="button">Level Selection</button>
+          <button id="btn-howto" class="btn btn-ghost" type="button">How to Play</button>
+          <button id="btn-settings" class="btn btn-ghost" type="button">Settings</button>
+          <button id="btn-credits" class="btn btn-ghost" type="button">Credits</button>
+        </nav>
+
+        <div class="menu-footer-stats">
+          <span id="menu-progress-pill" class="pill">Progress: 0 / 8 Levels</span>
+          <span id="menu-score-pill" class="pill">Total Best: 0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: LEVEL SELECTION -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="subscreen-panel glass-panel">
+        <header class="subscreen-header">
+          <div>
+            <p class="eyebrow">OBSERVATORY CHART</p>
+            <h2>Select Expedition</h2>
+          </div>
+          <button id="btn-levels-back" class="btn btn-ghost btn-sm" type="button">Back to Menu</button>
+        </header>
+        <div id="levels-grid" class="levels-grid"></div>
+      </div>
+    </section>
+
+    <!-- MODAL: HOW TO PLAY -->
+    <section id="screen-howto" class="screen" aria-label="How to Play">
+      <div class="subscreen-panel glass-panel narrow">
+        <header class="subscreen-header">
+          <div>
+            <p class="eyebrow">FIELD MANUAL</p>
+            <h2>How to Play</h2>
+          </div>
+          <button id="btn-howto-back" class="btn btn-ghost btn-sm" type="button">Back</button>
+        </header>
+        <div class="howto-grid">
+          <article class="howto-card">
+            <h3>1. Navigate &amp; Dash</h3>
+            <p>Move with <strong>WASD</strong> or <strong>Arrow Keys</strong> (or the touch joystick on mobile). Press <strong>Spacebar</strong> or the <strong>DASH</strong> button for a high-speed burst across tidal currents.</p>
+          </article>
+          <article class="howto-card">
+            <h3>2. Align Astrolabe Rings</h3>
+            <p>Approach any golden astrolabe rig and click/tap it (or press <strong>E</strong>) to open its ring tuner. Rotate each altitude ring until its marker locks into the cyan target notch.</p>
+          </article>
+          <article class="howto-card">
+            <h3>3. Triangulate Stars</h3>
+            <p>Once astrolabes are powered, click or tap the glowing stars in the required bearing sequence shown in your Star Chart to form glowing constellations.</p>
+          </article>
+          <article class="howto-card">
+            <h3>4. Dual Batteries &amp; Eddies</h3>
+            <p>Manage <strong>Battery A</strong> and <strong>Battery B</strong> independently (press <strong>Tab</strong> or click a gauge to switch). Recharge at glowing tidepool buoys and avoid swirling Moon-Tide Eddies before Dawn reaches 0:00.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL: SETTINGS -->
+    <section id="screen-settings" class="screen" aria-label="Settings">
+      <div class="subscreen-panel glass-panel narrow">
+        <header class="subscreen-header">
+          <div>
+            <p class="eyebrow">SYSTEM PREFERENCES</p>
+            <h2>Settings</h2>
+          </div>
+          <button id="btn-settings-back" class="btn btn-ghost btn-sm" type="button">Back</button>
+        </header>
+        <div class="settings-list">
+          <div class="setting-row">
+            <div>
+              <strong>Background Music</strong>
+              <p class="muted">Ambient tidepool synth &amp; ocean drone</p>
+            </div>
+            <button id="toggle-music" class="toggle-btn on" type="button" aria-pressed="true">ON</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Sound Effects</strong>
+              <p class="muted">Astrolabe chimes, dash whoosh, eddy alerts</p>
+            </div>
+            <button id="toggle-sfx" class="toggle-btn on" type="button" aria-pressed="true">ON</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Master Volume</strong>
+              <p class="muted">Adjust overall audio output</p>
+            </div>
+            <div class="volume-wrap">
+              <input id="volume-slider" type="range" min="0" max="100" value="70" aria-label="Master Volume" />
+              <span id="volume-value">70%</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>On-Screen Touch Controls</strong>
+              <p class="muted">Show virtual joystick &amp; dash button</p>
+            </div>
+            <button id="toggle-touch" class="toggle-btn" type="button" aria-pressed="false">AUTO</button>
+          </div>
+          <div class="setting-row danger-row">
+            <div>
+              <strong>Reset Saved Progress</strong>
+              <p class="muted">Clears unlocked levels, scores, and ratings</p>
+            </div>
+            <button id="btn-reset-progress" class="btn btn-danger btn-sm" type="button">Reset Progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL: CREDITS -->
+    <section id="screen-credits" class="screen" aria-label="Credits">
+      <div class="subscreen-panel glass-panel narrow">
+        <header class="subscreen-header">
+          <div>
+            <p class="eyebrow">PROJECT G1409</p>
+            <h2>Credits</h2>
+          </div>
+          <button id="btn-credits-back" class="btn btn-ghost btn-sm" type="button">Back</button>
+        </header>
+        <div class="credits-body">
+          <p><strong>Halcyon Astrolabe</strong> is a 2D celestial-navigation strategy puzzle built exclusively with HTML5 Canvas, CSS3, and vanilla JavaScript.</p>
+          <p class="muted">Procedural Web Audio synthesizer • LocalStorage progression • Desktop &amp; Mobile responsive controls.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: GAMEPLAY -->
+    <section id="screen-game" class="screen game-screen" aria-label="Gameplay">
+      <!-- Top HUD -->
+      <header class="hud-top">
+        <div class="hud-group hud-left">
+          <div class="level-badge">
+            <span id="hud-level-num" class="badge-num">LVL 1</span>
+            <div>
+              <div id="hud-level-name" class="hud-title">The First Alignment</div>
+              <div id="hud-objective" class="hud-objective">Align Astrolabe &amp; Triangulate Stars</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div class="timer-box" id="hud-timer-box">
+            <span class="timer-label">DAWN IN</span>
+            <span id="hud-timer" class="timer-value">02:30</span>
+          </div>
+          <div class="progress-box">
+            <span class="timer-label">PROGRESS</span>
+            <span id="hud-progress" class="progress-value">0/2</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <button id="hud-bat-a" class="battery-card active" type="button" title="Select Battery A (Tab)">
+            <div class="bat-head">
+              <span>BAT A</span>
+              <span id="bat-a-pct">100%</span>
+            </div>
+            <div class="bat-bar"><div id="bat-a-fill" class="bat-fill" style="width:100%"></div></div>
+          </button>
+          <button id="hud-bat-b" class="battery-card" type="button" title="Select Battery B (Tab)">
+            <div class="bat-head">
+              <span>BAT B</span>
+              <span id="bat-b-pct">100%</span>
+            </div>
+            <div class="bat-bar"><div id="bat-b-fill" class="bat-fill" style="width:100%"></div></div>
+          </button>
+          <button id="btn-pause" class="btn btn-icon" type="button" aria-label="Pause Game (ESC)" title="Pause (ESC)">❚❚</button>
+        </div>
+      </header>
+
+      <!-- Main Canvas Stage -->
+      <div id="canvas-stage" class="canvas-stage">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Tutorial / Status Toast -->
+        <div id="hud-toast" class="hud-toast hidden" role="status" aria-live="polite"></div>
+
+        <!-- Star Bearing Chart (Side Hint) -->
+        <aside id="star-chart-panel" class="star-chart-panel glass-panel" aria-label="Star Bearing Sequence">
+          <div class="chart-title">STAR BEARINGS</div>
+          <div id="star-sequence-list" class="star-sequence-list"></div>
+          <button id="btn-clear-stars" class="btn btn-ghost btn-xs" type="button">Reset Line</button>
+        </aside>
+
+        <!-- Interactive Astrolabe Ring Tuner -->
+        <aside id="astrolabe-tuner" class="astrolabe-tuner glass-panel hidden" aria-label="Astrolabe Ring Tuner">
+          <div class="tuner-header">
+            <div>
+              <div class="chart-title">ASTROLABE TUNER</div>
+              <div id="tuner-node-name" class="tuner-node-name">Rig Alpha</div>
+            </div>
+            <button id="btn-close-tuner" class="btn btn-ghost btn-xs" type="button">Close (E)</button>
+          </div>
+          <canvas id="tuner-canvas" width="220" height="220"></canvas>
+          <div id="tuner-rings-controls" class="tuner-rings-controls"></div>
+        </aside>
+
+        <!-- Mobile Touch Controls -->
+        <div id="mobile-controls" class="mobile-controls hidden" aria-label="Touch Controls">
+          <div id="touch-joystick" class="touch-joystick">
+            <div id="touch-knob" class="touch-knob"></div>
+          </div>
+          <div class="mobile-action-btns">
+            <button id="btn-mobile-interact" class="mobile-btn interact-btn" type="button">ALIGN</button>
+            <button id="btn-mobile-dash" class="mobile-btn dash-btn" type="button">DASH</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: PAUSE OVERLAY -->
+    <div id="overlay-pause" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+      <div class="modal-card glass-panel">
+        <p class="eyebrow">EXPEDITION PAUSED</p>
+        <h2>Game Paused</h2>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">Restart Level</button>
+          <button id="btn-pause-settings" class="btn btn-ghost" type="button">Settings</button>
+          <button id="btn-pause-menu" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: VICTORY OVERLAY -->
+    <div id="overlay-victory" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Level Complete">
+      <div class="modal-card glass-panel victory-card">
+        <p id="victory-eyebrow" class="eyebrow">CONSTELLATION LOCKED</p>
+        <h2 id="victory-title">Level Completed!</h2>
+        <div id="victory-stars" class="victory-stars" aria-label="Stars Earned">★★★</div>
+        <p id="victory-flavor" class="muted"></p>
+        <div class="stats-grid">
+          <div class="stat-box"><span>SCORE</span><strong id="vic-score">0</strong></div>
+          <div class="stat-box"><span>TIME LEFT</span><strong id="vic-time">00:00</strong></div>
+          <div class="stat-box"><span>RATING</span><strong id="vic-rating">S</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary" type="button">Next Level</button>
+          <button id="btn-vic-replay" class="btn btn-secondary" type="button">Replay</button>
+          <button id="btn-vic-menu" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: GAME OVER OVERLAY -->
+    <div id="overlay-gameover" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Mission Failed">
+      <div class="modal-card glass-panel gameover-card">
+        <p class="eyebrow danger-text">DAWN HAS BROKEN</p>
+        <h2>Mission Failed</h2>
+        <p id="gameover-reason" class="gameover-reason">The dawn countdown reached zero before star bearings were aligned.</p>
+        <div class="stats-grid">
+          <div class="stat-box"><span>FINAL SCORE</span><strong id="go-score">0</strong></div>
+          <div class="stat-box"><span>PROGRESS</span><strong id="go-progress">0/0</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-retry" class="btn btn-primary" type="button">Retry</button>
+          <button id="btn-go-levels" class="btn btn-secondary" type="button">Level Selection</button>
+          <button id="btn-go-menu" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/levels.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
